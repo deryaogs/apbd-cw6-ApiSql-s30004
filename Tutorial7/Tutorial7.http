@@ -1,0 +1,60 @@
+@Tutorial7_HostAddress = http://localhost:5178
+
+### Get all appointments
+GET {{Tutorial7_HostAddress}}/api/appointments
+Accept: application/json
+
+### Get appointments with filters
+GET {{Tutorial7_HostAddress}}/api/appointments?status=Scheduled&patientLastName=Kowalska
+Accept: application/json
+
+### Get appointment by id
+GET {{Tutorial7_HostAddress}}/api/appointments/1
+Accept: application/json
+
+### Get non-existing appointment
+GET {{Tutorial7_HostAddress}}/api/appointments/9999
+Accept: application/json
+
+### Create appointment
+POST {{Tutorial7_HostAddress}}/api/appointments
+Content-Type: application/json
+
+{
+  "idPatient": 1,
+  "idDoctor": 2,
+  "appointmentDate": "2026-05-20T10:30:00",
+  "reason": "Control visit"
+}
+
+### Try create appointment in the past
+POST {{Tutorial7_HostAddress}}/api/appointments
+Content-Type: application/json
+
+{
+  "idPatient": 1,
+  "idDoctor": 2,
+  "appointmentDate": "2020-01-01T10:30:00",
+  "reason": "Past visit"
+}
+
+### Update appointment
+PUT {{Tutorial7_HostAddress}}/api/appointments/1
+Content-Type: application/json
+
+{
+  "idPatient": 1,
+  "idDoctor": 1,
+  "appointmentDate": "2026-05-22T12:00:00",
+  "status": "Scheduled",
+  "reason": "Rescheduled cardiology consultation",
+  "internalNotes": "Patient asked for a later hour."
+}
+
+### Delete appointment
+DELETE {{Tutorial7_HostAddress}}/api/appointments/2
+Accept: application/json
+
+### Try delete completed appointment
+DELETE {{Tutorial7_HostAddress}}/api/appointments/4
+Accept: application/json
